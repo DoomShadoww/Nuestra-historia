@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cómo me enamoré de ti ❤️</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent; /* Quita el flash azul feo al tocar en celular */
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #050505, #101530, #2c1250);
+            overflow: hidden;
+            height: 100vh;
+            color: white;
+            position: relative;
+            user-select: none; /* Evita que se seleccione texto por error al tocar rápido */
+        }
+
+        #stars {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+
+        /* --- CONTADORES Y BOTONES SUPERIORES --- */
+        .top-bar {
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 100;
+        }
+
+        #loveCounter {
+            background: rgba(255, 255, 255, 0.12);
+            padding: 8px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        #musicBtn {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: .3s;
+            box-shadow: 0 4px 10px rgba(124, 58, 237, 0.4);
+        }
+
+        /* --- CONTENEDOR DEL LIBRO RESPONSIVO --- */
+        .book-container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            padding-top: 70px; /* Espacio para la barra superior */
+            padding-bottom: 90px; /* Espacio para los botones inferiores */
+        }
+
+        .book {
+            width: 100%;
+            max-width: 420px; /* Tamaño ideal tipo tarjeta/libro vertical */
+            height: 100%;
+            max-height: 580px; /* Evita que se desborde en pantallas cortas */
+            position: relative;
+            perspective: 2000px;
+        }
+
+        /* --- PÁGINAS --- */
+        .page {
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            color: #111111;
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Distribuye el contenido uniformemente */
+            align-items: center;
+            text-align: center;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            font-family: 'Georgia', serif;
+            
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            transform: scale(0.92);
+            overflow-y: auto; /* Por si el texto es muy largo en cels mini */
+        }
+
+        .page.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        /* Fondos especiales */
+        .cover {
+            background: linear-gradient(135deg, #090909, #1e3a8a, #7c3aed);
+            color: white;
+            justify-content: center; /* Centrado clásico para portada */
+        }
+        .cover p { color: #ddd; margin-top: 20px; }
+
+        .final {
+            background: linear-gradient(135deg, #090909, #32115c);
+            color: white;
+            justify-content: center;
+        }
+        .final p { margin-bottom: 20px; }
+
+        /* --- TIPOGRAFÍAS --- */
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2rem;
+            color: #7c3aed;
+            line-height: 1.1;
+        }
+        .cover h1, .final h1 { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,0.3); }
+
+        h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.8rem;
+            color: #7c3aed;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        h3 {
+            font-size: 1.1rem;
+            color: #444;
+            margin-top: 5px;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #444;
+        }
+        .cover p, .final p { color: #eee; }
+
+        /* --- AJUSTE POLAROID --- */
+        .polaroid {
+            width: 100%;
+            max-width: 240px; /* Tamaño controlado para que no sature el celular */
+            background: white;
+            padding: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border: 1px solid #eee;
+            border-radius: 4px;
+            transition: .4s;
+            color: #111;
+            transform: rotate(-2deg); /* Ligera inclinación para que se vea real */
+            margin: 15px auto;
+        }
+        
+        .polaroid:hover {
+            transform: rotate(1deg) scale(1.02);
+        }
+
+        .polaroid img {
+            border-radius: 2px;
+            display: block;
+            width: 100%;
+            height: 160px; /* Forzamos altura controlada */
+            object-fit: cover; /* Recorta la imagen limpiamente si es necesario */
+        }
+        
+        .polaroid p {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5rem;
+            margin-top: 8px !important;
+            color: #333 !important;
+            text-align: center;
+            background: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+
+        /* Alternamos la inclinación de las fotos para que se vea orgánico */
+        .page:nth-child(even) .polaroid {
+            transform: rotate(3deg);
+        }
+
+        .secret-card {
+            font-size: 3.5rem;
+            cursor: pointer;
+            transition: .3s;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- BOTONES DE NAVEGACIÓN INFERIORES --- */
+        .buttons {
+            position: absolute;
+            bottom: 20px;
+            display: flex;
+            gap: 30px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            transition: .3s;
+        }
+
+        .nav-btn:active {
+            transform: scale(0.9);
+            background: #7c3aed;
+            border-color: #7c3aed;
+        }
+
+        /* --- EFECTO DE CORAZONES EN PANTALLA --- */
+        .heart {
+            position: fixed;
+            font-size: 24px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+        .falling-heart {
+            animation: fall 4s linear forwards;
+        }
+        .click-heart {
+            animation: clickFade 1s ease-out forwards;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+        @keyframes clickFade {
+            0% { transform: translate(-50%, -50%) scale(0.5); opacity: 1; }
+            50% { opacity: 1; }
+            100% { transform: translate(-50%, -120px) scale(1.5); opacity: 0; }
+        }
+
+        /* --- ESTILOS PARA EL ÍNDICE --- */
+        .index-container {
+            text-align: left;
+            width: 100%;
+            max-width: 85%;
+            margin: 10px auto;
+            font-family: 'Georgia', serif;
+        }
+
+        .index-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        /* Las líneas punteadas estilo libro real */
+        .index-item .dots {
+            flex-grow: 1;
+            border-bottom: 2px dotted #ccc;
+            margin: 0 10px;
+            position: relative;
+            top: -4px;
+        }
+
+        /* Encoger un poquito la Polaroid en el índice para que no tape el texto */
+        .polaroid-mini {
+            max-width: 160px !important;
+            margin-top: 10px !important;
+            padding: 6px 6px 12px 6px !important;
+        }
+        .polaroid-mini img {
+            height: 100px !important;
+        }
+
+        /* --- RESPONSIVO PARA PANTALLAS MUY CHICAS --- */
+        @media (max-height: 680px) {
+            h1 { font-size: 2.4rem; }
+            h2 { font-size: 2rem; }
+            p { font-size: 0.85rem; }
+            .polaroid { max-width: 180px; }
+            .polaroid img { height: 120px; }
+            .book { max-height: 460px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div id="loveCounter">❤️ Cargando...</div>
+    <button id="musicBtn">🎵 Música</button>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+    <source src="music/cancion.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="stars"></canvas>
+
+<div class="book-container">
+    <div class="book">
+        
+        <!-- PORTADA -->
+        <div class="page active cover">
+            <h1>¿Cómo me enamore de ti?</h1>
+            <h1>Nuestra Historia</h1>
+            <p>Desde el primer "Hola" al mejor "Sí" de mi vida.<br><br>Daniela & Yo ❤️</p>
+        </div>
+
+        <!-- PAGINA: ÍNDICE -->
+        <div class="page index-page">
+            <h2>Índice</h2>
+            
+            <div class="index-container">
+                <div class="index-item"><span>1. El comienzo de todo</span><span class="dots"></span></div>
+                <div class="index-item"><span>2. Nuestra primera cita</span><span class="dots"></span></div>
+                <div class="index-item"><span>3. Nuestro primer beso</span><span class="dots"></span></div>
+                <div class="index-item"><span>4. Cómplices en secreto</span><span class="dots"></span></div>
+                <div class="index-item"><span>5. El gran día</span><span class="dots"></span></div>
+            </div>
+
+            <!-- La Polaroid pequeña para decorar el índice sin romper el diseño -->
+            <div class="polaroid">
+                <img src="img/13.jpeg" alt="">
+                <p>04.01.2025✨</p>
+            </div>
+        </div>
+
+        <!-- PAGINA: INTRODUCCIÓN -->
+        <div class="page">
+            <h2>Introducción</h2>
+            <div class="polaroid">
+                <img src="img/1.jpeg" alt="">
+                <p>16.11.2024 ✨</p>
+            </div>
+            <p>
+                ¡Hola, mi vida! Si estás leyendo esto es porque ya estamos juntos al fin, o aquí estarás 
+                de regreso en caso de querer volver a leerlo, jeje. 
+                Esta es una historia que ya conoces, tu historia favorita, una que te encanta mucho, y bueno, 
+                ería hacer este detallito con mucho pero mucho amor para ti. ¡Y qué mejor día para recordarlo 
+                que hoy, 23 de junio de 2026, hoy que estamos cumpliendo un año y medio de ser la pareja 
+                y el mejor equipo del mundo mundial!
+                <br><br>
+                ¿Tienes idea de lo que significa eso, mi amor? 
+                Hemos estado escribiendo nuestra historia por 18 meses, o 78 semanas y un día, o 547 días, 
+                o 13,128 horas, o 47,260,800 segundos... Como sea que lo veamos, todo este tiempo ha sido, 
+                sin duda, de los mejores que he podido vivir.
+                <br><br>
+                No tengo palabras para expresar lo feliz que me siento a tu lado y, sinceramente, mientras estoy 
+                escribiendo esto, me estoy llenando de un montón de sentimientos bonitos; seguramente lloraré 
+                unas cuantas veces, jeje, ya me conoces. 
+                <br><br>
+                Pero bueno, sin más preámbulo... ¡comencemos!
+            </p>
+        </div>
+
+        <!-- PAGINA 1: EL COMIENZO DE TODO -->
+        <div class="page">
+            <h2>El comienzo de todo</h2>
+            <div class="polaroid">
+                <img src="img/2.jpeg" alt="21 de Septiembre">
+                <p>17.01.2025 ✨</p>
+            </div>
+            <h3>El efecto del cabello azul y las tres semanas de espera</h3> <br>
+            <p>Esta historia comienza en agosto de 2024. Recuerdo que iba caminando por el pasillo, gozando de una hora libre gracias a que me habían cancelado una clase. Todo iba normal, hasta que de repente vi bajando a dos señoritas por la escalera de la escuela. Eran dos caras nuevas y, por su parecido, me dio a entender que eran parientes.
+            Particularmente, centralicé mi atención en la señorita del lado derecho, la cual vestía con una chamarra de mezclilla negra, pantalones skinny negros rasgados y tenis negros, para mi sorpresa, jeje. Hubo algo en particular que más llamó mi atención en ese momento, fuera de lo bien que lucía y lo linda que se veía: tenía una cabellera un tanto particular, con mechones azules. La verdad, en ese instante pensé: "Le queda muy bien". No quise ser tan obvio con la mirada, así que seguí mi caminar; sólo la vi pasar cerca de mí, y eso fue todo.
+            Por alguna extraña razón, no tomé clases con esas dos chicas por aproximadamente tres semanas (siendo que las clases se asignan aleatoriamente), así que tuve que conformarme con sólo ver a la distancia a esa linda chica. Incluso llegué a pensar que dejaría de ir, por lo mismo de que casi no la veía. Lo curioso es que no fue hasta casi septiembre que por fin pude llamarlas a una clase conmigo. En cuanto vi los nombres en la lista supe que eran ellas, ya que tenían los mismos dos apellidos, así que me dispuse a darles la sesión.
+            Sinceramente, mientras lo hacía, empezaba a conocer un poco más a aquella chica que estaba del lado izquierdo y finalmente pude saber su nombre: Daniela Cuevas. Y bueno, la verdad es que no había mucha forma de interactuar en ese entonces, ya que era el primer nivel y la mayoría de las clases se centralizaban en vocabulario general; pero afortunadamente hubo una clase que aún no les habían dado, y esa era la del Verb To Be. Fue la forma en la que pude empezar a conocerla un poco más.
+            Notaba que su actitud era muy bonita, una persona de sangre muy ligera y con una vibra bastante agradable; algo completamente opuesto a lo que podrías esperar cuando la ves por primera vez, pues proyectaba mucho carácter y tal vez que no fuera una persona fácil de abordar. Pero no fue el caso: la plática era amena y la clase se llevó bastante bien.</p>
+        </div>
+
+        <!-- PAGINA 2: EL ALGORITMO Y INSTAGRAM -->
+        <div class="page">
+            <div class="polaroid">
+                <img src="img/3.jpeg" alt="21 de Septiembre">
+                <p>22.03.2025✨</p>
+            </div>
+            <h3>El algoritmo, el banco y una notificación de Instagram</h3><br>
+            <p>Continuamos con un par de sesiones hasta que llegó un día para recordar completamente, ya que ahí fue donde todo inició. Aquel día era como cualquier otro: una jornada de trabajo, esperando el pago de la quincena y demás, cuando de pronto me entero de que mi pago no había sido realizado aún. Así que me puse a investigar las razones del porqué. Resultó ser que, cuando tú abres una cuenta bancaria, esta misma viene con un límite en el dinero que puedes tener durante un periodo determinado. Yo había ayudado a mi tío Martín a recibir una transferencia de su pago del trabajo que hizo en Canadá días atrás y, por esa razón, cuando iban a hacer el depósito de mi quincena, mi cuenta llegó al límite y rechazó la transacción.
+            Así que me dijeron que me tenía que dirigir al banco para firmar un contrato en el que se daría un límite más abierto a mi cuenta y así poder recibir mi pago. Me dirigí al banco, el cual estaba muy cerca de donde trabajaba, para hacer los trámites pertinentes. Recuerdo que el proceso no estaba tardando mucho y, mientras el asesor bancario se dirigía a hacer la impresión del contrato, tomé mi celular y me metí a Instagram —lo de siempre—, sólo que algo llamó mi atención esa vez: tenía una notificación. Cuando me dispuse a revisarla, vi que tenía un seguidor nuevo. El nombre de esa seguidora era Dany Cuevas.
+            En lugar de que mi reacción fuera la que se podría esperar dado que, como mencioné, esta chica me llamaba la atención, aún era algo olvidadizo con su nombre (y ella lo sabe; solía confundir mucho los nombres de ella y de su hermana, y realmente no era adrede). Aunque sí hubo una ocasión en la que me sentí mal por haberlo hecho continuamente y no quería repetirlo, pero se me habían cruzado los cables. En fin, el punto es que cuando recibí la notificación, me pregunté: "¿Quién es Dany Cuevas?". No tenía forma de recordarlo en ese instante, así que me dispuse a entrar en su perfil para verla.
+            Cuando entró, me sorprendió mucho ver a esa linda chica de estilo darks, linda y de cabellito azul. A decir verdad, me sorprendí de haber recibido su solicitud de seguimiento porque no teníamos ningún contacto en común (sólo uno, pero dudaba mucho de cómo fue que todo sucedió). Le regresé el follow, pero al mismo tiempo me preocupé un poco. Yo realmente no sabía si Daniela era consciente de que estaba siguiéndome a mí, su profesor de inglés en ese entonces. Pensaba que tal vez me encontró por ahí, que le llamó la atención mi perfil y empezó a seguirme, como muchas veces suele pasar. También cabía la posibilidad de que me encontrase dado a que fuimos personas que convivimos en un mismo lugar, y a veces el algoritmo de las redes sociales funciona así.
+            Realmente yo pensaba que todo era por mera coincidencia y que, en el momento en el que ella supiera que yo era la persona a la que siguió, iba a dejar de seguirme y ya. Así que en una clase fui metiendo el tema de poco en poco para darme cuenta si ya sabía ella que la persona a la que comenzó a seguir era yo, su profesor. Y resultó ser que sí, estaba completamente consciente de que yo era la persona a quien seguía, así que eso me hizo sentir bien. No lo tomé como algo malo; simplemente continuamos con la plática y con las clases, conociendo un poco de ambos.</p>
+        </div>
+
+        <!-- PAGINA 3: EL VIDEO DE LA CARRETERA -->
+        <div class="page">
+            <div class="polaroid">
+                <img src="img/4.jpeg" alt="21 de Septiembre">
+                <p>06.04.2025 ✨</p>
+            </div>
+            <h3>El video de la carretera y el pretexto perfecto</h3><br>
+            <p>Aquí es donde llega un momento importante: el 15 de septiembre de 2024. Ese día yo iba terminando una jornada larga de trabajo, tenía un toquín con mi banda y estaba haciendo algo de tiempo antes de pedir mi Uber. Mientras lo hacía, me metí a Instagram y vi que Dany había subido una historia. Simplemente entré a verla y fue un video que llamó mucho mi atención: era una grabación de un camino en carretera en la cual aparecían los carros en movimiento, pero con una especie de desfase y slow motion. Tengo que admitir que me gustó mucho la forma en la que estaba grabado. Al principio creía que era un trabajo de edición o algo de ese estilo porque se veía bastante bien y siempre me ha encantado ese efecto.
+            No pude contener las ganas de preguntarle, genuinamente, cómo era que lo había hecho. Estaba un poco nervioso por saber si recibiría su respuesta y cómo podría tomarla ella, porque a pesar de todo yo seguía siendo su profesor. Así que no dije nada más ni mandé otro mensaje, sólo esperé. Algo que me sorprendió fue que recibí su respuesta más rápido de lo que creí: me confesó que era un filtro de Instagram, a lo que yo prácticamente respondí como un tonto, sólo un poco, pero bueno. Yo no busqué otra forma de seguir conversando solamente de eso, pero hubo algo que cambió todo justo después de que me contestara esos mensitos: ella comentó que veía que yo tocaba instrumentos y que a ella le gustaría hacerlo.
+            Cuando leí eso, lo primero que pasó por mi mente fue: "¿Conque le interesa lo que hago, eh?", y fue algo bonito. Empecé a explicarle cosas en general de los instrumentos, del tiempo que llevaba tocando y demás. Asimismo, yo me interesé por sus actividades, las cuales eran la pintura y el tatuaje. Comenzó a decirme que estaba muy interesada en la fotografía y el arte, y eso fue algo que llamó mucho mi atención. Continuamos platicando durante los días y algo que me gustó fue que siempre estábamos y continuábamos interesados en saber más del otro: pregunta tras pregunta, pláticas muy amenas y todo fluyendo muy bien conforme nos seguíamos conociendo. Comenzaba a pensar en que era una linda chica que me gustaría continuar conociendo.</p>
+        </div>
+
+        <!-- PAGINA 4: NUESTRA PRIMERA CITA -->
+        <div class="page">
+            <h2>Nuestra Primera Cita</h2>
+            <div class="polaroid">
+                <img src="img/6.jpeg" alt="">
+                <p>17.05.2025 ✨</p>
+            </div>
+            <h3>Un dia para siempre recordar</h3> <br>
+            <p>Un par de semanas después me dieron muchas ganas de invitarla a salir, aunque por dentro me seguía sintiendo un poco raro ya que ella era mi alumna. Entonces, de manera muy respetuosa, fui metiendo el tema a la conversación sin que se sintiera invadida o algo por el estilo. Yo sabía que seguía muy interesada en el arte y que incluso había personalizado varias de sus prendas, así que aproveché y le planteé la posibilidad de personalizar una de mis camisas. Ella aceptó. Así como también le había llamado la atención aprender sobre la música, yo me dispuse a poderle explicar algo de teoría durante el tiempo que nos viéramos. Se podría decir que ambos buscamos pretextos para vernos; no fue hasta ese preciso instante en el que pudimos admitir que realmente era una cita.
+
+Yo estaba algo nervioso y con mucha razón: en primera, estaba saliendo con una alumna; en segunda, yo no llevaba mucho tiempo moviéndome en Aguascalientes, así que realmente no conocía lugares a los cuales podría llevarla ni tampoco sabía moverme por el rumbo, me norteaba muy fácil. Tuve que pedirle ayuda a uno de mis primos para que me recomendara algún lugar al cual poderla llevar y que estuviera bien. Como tampoco conocía mucho acerca de sus gustos en la comida, le pedí que fuera un lugar que tuviera versatilidad en los platillos y me recomendó uno que se llama Talavera. Yo en la vida había escuchado de ese restaurante y, en general, deseaba un sitio en el centro, así que confié mucho en su recomendación para invitarla.
+
+Empezamos a plantear esa idea y, conforme pasaban los días, me iba emocionando el tener la oportunidad de conocerla. Empezó a hacerme varias preguntas sobre dónde era el restaurante y demás, y hubo un punto en el que no pude aguantar y le dije la verdad: le pedí disculpas porque no solía salir mucho, le confesé que le había pedido la recomendación a mi primo y que era un lugar que contaba con comidas varias (tienen sushi, pizzas, comida italiana y demás). A la par, le di la apertura de saber si ella se sentía cómoda con eso o si prefería comer en algún otro lado que ella conociera. Se mostró muy linda y me dijo que estaba bien, que le gustaba probar cosas nuevas y que no era picky con la comida; eso me gustó mucho y le prometí que la pasaríamos bien.
+
+Cuando fue el día (el 21 de septiembre de 2024), recuerdo que quedamos de vernos a las cinco. Ella llegó muy puntual; yo no tanto. Digamos que llegué al lugar y no llegué al lugar: no sabía dónde estaba ella y, genuinamente, tuve que preguntarle y pedirle que me mandara su ubicación para poder moverme hacia donde estaba. Llegué un poco después y por fin pude verla. Se veía muy linda y yo ya estaba nervioso, pero de alguna manera logró hacerme sentir muy cómodo rápidamente, así que empezamos a romper el hielo y la plática se amenizó.
+
+Cuando nos dio hambre, nos movimos al restaurante (que por cierto, ella fue quien me ayudó a llegar porque yo no tenía idea de cómo moverme). Un dato curioso aquí es que Dany pensaba que lo estaba haciendo adrede y no podía creer que no me ubicase; un tiempo después supo que todo esto era real, jeje. En fin, llegamos al restaurante y continuamos platicando hasta que tomaron la orden: decidimos pedir un queso con chistorra y una pizza. Ella pidió una naranjada grande y yo pedí una copa de cléricot grande, como el buen señor que soy. Continuamos platicando y ella empezó a mostrarme sus dibujos digitalizados; yo también le mostré fragmentos de algunos conciertos que habíamos dado.
+
+Me la pasé súper bien, y algo que sí tenía bien claro es que no quería pasar el clásico momento incómodo de la cuenta en el que nadie sabe qué hacer, si se van a repartir o a quién le toca pagar. Empecé a pensar en cómo podría hacerlo de la mejor manera. Poco antes de terminar, ella dijo que iría al baño y fue el momento perfecto para aprovechar y liquidar la cuenta. Lo hice sin más. Regresé a mi lugar tranquilo y esperé a que regresara. Cuando lo hizo, le dije que ya podíamos irnos y que podríamos caminar un poco, sólo que ella sería la guía.
+
+Antes de salir, recuerdo que la expresión en su cara cambió por completo: se espantó un poco porque estábamos saliendo del restaurante y aún no habíamos pagado, a lo que yo le dije que estaba bien, que ya lo había resuelto. Contrario a todas las respuestas que pude haber esperado, la de ella fue muy distinta: me preguntó si todo estaba bien, cuánto había sido y si tenía que poner una parte. Sentí raro, pero bonito. Le dije que no había problema y que, al ser yo la persona que la había invitado, no iba a pedirle nada. Ella insistió un par de veces más y seguí firme con mi postura, así que al final todo quedó así con la condición de que a la próxima ella sería la que invitara, a lo cual acepté; me gustó mucho saber que habría una próxima vez.
+
+Después de eso fuimos a caminar por el centro y el Parián. Pasábamos por las distintas tiendas y ella me explicaba de qué era cada una o lo que había, hasta que llegamos a uno de sus mayores gustos: las tiendas chinas. Tanto era su emoción que incluso fue ahí cuando me tomó de la mano por unos instantes para llevarme; no pude evitar sentirme nervioso cuando eso sucedió. Continuamos viendo algunas cosas y de ahí nos pasamos al Jardín de San Marcos, en el cual tomamos una banca y seguimos platicando de varias cosas.
+
+Un momento particular que recuerdo con mucho nerviosismo y alegría fue cuando puso su pierna encima de la mía. Lo primero que hizo ella fue preguntarme si me incomodaba y si estaba siendo muy intensa, pero yo no sentía eso: me sentía cómodo y nervioso a la vez, así que le dije que estaba bien y la plática continuó bastante bien. Comenzamos a conocernos más desde ese entonces y realmente me estaba gustando mucho la interacción y conexión que empezábamos a tener. Después de eso nos dirigimos fuera del parque y su mamá pasó por ella, dando por concluida nuestra primera cita (a la que no llamábamos "cita" en un principio). Un día que recuerdo mucho y que, hasta el día de hoy, me sigue sacando una sonrisa cada vez que pienso en él.</p>
+        </div>
+
+        <!-- PAGINA 5: PRIMER BESO -->
+        <div class="page">
+            <h2>Nuestro Primer Beso</h2>
+            <div class="polaroid">
+                <img src="img/7.jpeg" alt="12 de Octubre">
+                <p>22.06.2025 💋</p>
+            </div>
+            <h3>Market nocturno, y lo que cambio despues de ese dia</h3> <br>
+            <p>El sábado que se detuvo el tiempo. Dejamos los nervios de lado y, al igual que a ti, se me sigue reiniciando el mundo cada vez que me acuerdo de ese momento.</p> <br>
+            <p>Y así, como si nada, tuvimos nuestra segunda cita. Fuimos a la calle del Codo y continuamos platicando de bastantes cosas; ya nos íbamos conociendo más a profundidad y, siendo franco, realmente empecé a interesarme mucho en ti. Podía sentir una luz y una calidez muy bonita viniendo de tu interior, al mismo tiempo que empezábamos a profundizar en pláticas un poco más personales, dejando el alma libre y sin miedo al juicio.
+
+Las pláticas continuaron y los mensajes de buenos días cada vez eran más largos; las bromas también se volvieron más comunes. No puedo recordar con exactitud a cuánto dinero llegó a ascender la deuda de stickers robados que teníamos, pero sí recuerdo que un 29 de septiembre tuvimos nuestra primera llamada por Discord. En ella empezamos a hablar de varias cosas, incluidas nuestra infancia y anécdotas que nos habían sucedido; realmente fue una plática muy linda que recuerdo con mucho cariño. Aún guardo con mucho amor aquellas fotitos de la pequeña Dany bebé y comencé a saber más detalles sobre ella, como que había participado en un concurso de hacer cubrebocas —que, por cierto, le quedó muy padre—, que tenía una perrita llamada Holly que era muy dormilona, y que ama mucho a su abuelita, quien fue la que le enseñó muchísimas cosas. Recuerdo cada plática, cada pregunta y detalle, como la primera vez que me llamaste guapo un 15 de octubre; no pude evitar chivearme y regresarte ese mismo cumplido.
+
+No fue hasta el 19 de octubre, el día de nuestra tercera cita, que ocurrió un acontecimiento que lo cambiaría todo. Ella me comentó que había un lugar llamado el Market Nocturno, una especie de tianguis que se centraba en la venta de diferentes productos y comidas de distintas regiones. Me llamó mucho la atención y accedí a ir con ella. Había planeado esto con antelación y, llegado el día, llegué de nuevo un poco perdido porque no sabía muy bien dónde estaba. Resultó ser que el lugar era más grande de lo que esperaba y, bueno, se podría decir que jugamos un poco a las escondidas otra vez, aunque esa vez yo fui quien la pudo encontrar más fácilmente. Al verla, lo primero que hice fue darle un abrazo, sin duda uno de los más cálidos y bonitos que recuerdo.
+
+Empezamos a caminar y, mientras platicábamos, veíamos las distintas opciones que podíamos comprar para comer. Al final, concluimos en que era buena idea probar algo llamado okonomiyaki, que viene siendo una especie de pizza japonesa. Recuerdo con mucho amor que, mientras esperábamos, me diste un beso en la mejilla y sentí bastante bonito. De ahí fuimos por bebidas y de paso se nos atravesó un postre: un pan de muerto relleno. Una vez que conseguimos todo, fuimos a comerlo y nos sentamos en una banquita de cemento que estaba aproximadamente en el centro de ese parque. No había nadie alrededor, así que tomamos un lugar, nos pusimos cómodos y empezamos a comer. Disfrutamos mucho de la comida y continuamos platicando sobre varias cosas.
+
+Después de terminar, la plática siguió hasta que, en un punto, estábamos muy cerca el uno del otro. Entre algunos juegos y miradas, todo fue muy fugaz hasta que pude juntar mis labios con los tuyos. Fue un momento en el que no sabía qué iba a pasar después, pero quise dar el salto; para mi sorpresa, lo tomaste de muy buena manera. Aunque después supe por ti que habías sentido que fue algo intenso, no fue impedimento para continuar con ello: algunos besos más, algunas pláticas, tomadas de mano... y todo quedó ahí. El resto es historia.</p>
+        </div>
+
+        <!-- PAGINA 6: COMPLICIDAD -->
+        <div class="page">
+            <h2>Cómplices en Secreto</h2>
+            <div class="polaroid">
+                <img src="img/8.jpeg" alt="Otoño 2024">
+                <p>09.08.2025 🍂</p>
+            </div>
+            <h3>Un recopilatorio de cositas</h3> <br>
+            <p>Todo empezó con links de gramática, un "Good morning! I'm Dany!" 
+                y un muy formal "Muchas gracias teacher". Pero el verdadero inicio fue ese 18 de septiembre cuando los dos confesamos que nos moríamos de ganas de saludarnos en persona, pero nos ganaba la risa y la pena. Ese día descubrimos que "éramos iguales" y la timidez se convirtió en nuestra primera complicidad.
+</p><br><h3>Lo que me cautivo de ti</h3>
+<p>Lo que me cautivó de ti
+Me enamoré de tu desorden musical tan parecido al mío, de nuestras pláticas eternas sobre el "punchis punchis", y de admirar tu fuerza cuando me contabas tus largas travesías desde la UTR hasta la salida a Calvillo. Y cómo olvidar cuando decretaste que un Escorpio y un "Torito" eran perfectamente compatibles... ¡Típico de Tauro!</p>
+<h3>Nuestros recuerdos</h3>
+<p>
+Vivimos atrapados en nuestros propios códigos: en las 11:11 en el reloj, en refugiarnos bajo la misma sudadera que usas "casi todos los días" y en curarnos cualquier mal día con una orden de sushi, unas enchiladas verdes o un plato de pozole. Gracias por cuidar de mí y por dejarme cuidarte siempre.</p>
+        </div>
+
+
+        <!-- PAGINA 7: DECLARACIÓN -->
+        <div class="page">
+            <h2>El Gran Día <p>23.12.2024 </p></h2>
+            <div class="polaroid">
+                <img src="img/9.jpeg" alt="23 de Diciembre">
+                <p>10.10.2025 🌹</p>
+            </div>
+            <p>La noche más bonita y mi regalo de Navidad anticipado. Con el corazón en la mano te pedí que fueras mi novia, y tu "sí" cambió mi vida por completo.</p>
+        </div>
+
+        <!-- PAGINA 8: COSAS QUE AMO -->
+        <div class="page">
+            <h2>Lo que me enamoró de ti</h2>
+              <div class="polaroid">
+                <img src="img/11.jpeg" alt="23 de Diciembre">
+                <p>11.04.2026 🌹</p>
+            </div>
+            <p>
+              Me enamoré de ti porque tienes una de las almas más bonitas y genuinas que he tenido la fortuna de cruzar en mi camino. Me conquistó tu madurez para hablar de la vida, la ligereza de tu trato y esa calidez única que te hace sentir como en casa desde el primer momento. Me enamoré de tu sensibilidad hacia el arte, de la ternura infinita que guardas en los pequeños detalles y de esa lealtad tan grande que le profesas a lo que amas. No me enamoré de una coincidencia; me enamoré de tu forma de ser, de tu nobleza, de tus risas y de la increíble mujer que eres día con día.
+            </p>
+        </div>
+
+        <!-- PAGINA FINAL -->
+        <div class="page final">
+            <h1>18 Meses Después...</h1>
+            <p>Hoy miro atrás y sé que elegirte ha sido la mejor decisión de mi vida. Gracias por hacer feliz a tu Escorpio favorito.<br><br>Te amo con todo mi corazón. ❤️</p>
+             <div class="polaroid">
+                <img src="img/12.jpeg" alt="23 de Diciembre">
+                <p>26.04.2026 </p>
+            </div>
+            <div class="secret-card">💌</div>
+        </div>
+
+    </div>
+
+    <div class="buttons">
+        <button class="nav-btn" onclick="prevPage()">⬅</button>
+        <button class="nav-btn" onclick="nextPage()">➡</button>
+    </div>
+</div>
+
+<script>
+    // --- NAVEGACIÓN ---
+    const pages = document.querySelectorAll('.page');
+    let current = 0;
+
+    function showPage(index) {
+        pages.forEach(page => page.classList.remove('active'));
+        pages[index].classList.add('active');
+
+        if (index === pages.length - 1) {
+            heartRain();
+        }
+    }
+
+    function nextPage() {
+        if (current < pages.length - 1) {
+            current++;
+            showPage(current);
+        }
+    }
+
+    function prevPage() {
+        if (current > 0) {
+            current--;
+            showPage(current);
+        }
+    }
+
+    // --- LLUVIA DE CORAZONES FINAL ---
+    function heartRain() {
+        for (let i = 0; i < 35; i++) {
+            let heart = document.createElement('div');
+            heart.classList.add('heart', 'falling-heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '-50px';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    }
+
+    // --- FONDO DE ESTRELLAS ---
+    const canvas = document.getElementById('stars');
+    const ctx = canvas.getContext('2d');
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    let stars = [];
+    for (let i = 0; i < 100; i++) {
+        stars.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 1.5,
+            alpha: Math.random(),
+            speed: Math.random() * 0.015
+        });
+    }
+
+    function animateStars() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'white';
+
+        stars.forEach(star => {
+            star.alpha += star.speed;
+            if (star.alpha > 1 || star.alpha < 0) star.speed = -star.speed;
+            
+            ctx.save();
+            ctx.globalAlpha = Math.abs(star.alpha);
+            ctx.beginPath();
+            ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        });
+
+        requestAnimationFrame(animateStars);
+    }
+    animateStars();
+
+    // --- CONTROL DE MÚSICA ---
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    let playing = false;
+
+    musicBtn.addEventListener("click", () => {
+        if (!playing) {
+            music.play().catch(err => console.log("Interacción requerida"));
+            musicBtn.innerHTML = "⏸️ Pausar";
+            playing = true;
+        } else {
+            music.pause();
+            musicBtn.innerHTML = "🎵 Música";
+            playing = false;
+        }
+    });
+
+    // --- CONTADOR DE DÍAS (23 Dic 2024) ---
+    const startDate = new Date("2024-12-23T00:00:00");
+
+    function updateCounter() {
+        const now = new Date();
+        const diff = now - startDate;
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        document.getElementById("loveCounter").innerHTML = `❤️ ${days} días juntos`;
+    }
+    updateCounter();
+
+    // --- FUNCIÓN CORREGIDA: CORAZONES AL TOCAR / HACER CLICK ---
+    function createHeartAtEvent(e) {
+        if (e.target.tagName === 'BUTTON' || e.target.closest('.buttons') || e.target.classList.contains('secret-card')) return;
+
+        let x = e.clientX || (e.touches && e.touches[0].clientX);
+        let y = e.clientY || (e.touches && e.touches[0].clientY);
+
+        if (!x || !y) return;
+
+        const heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.classList.add("heart", "click-heart");
+        
+        heart.style.left = x + "px";
+        heart.style.top = y + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 1000);
+    }
+
+    document.addEventListener("click", createHeartAtEvent);
+    document.addEventListener("touchstart", createHeartAtEvent, { passive: true });
+
+    // --- TARJETA SECRETA ---
+    document.querySelector(".secret-card").addEventListener("click", (e) => {
+        e.stopPropagation();
+        alert("Me encontraste! Ganaste una sorpresa que sera revelada despues.");
+    });
+</script>
+</body>
+</html>
